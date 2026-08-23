@@ -23,6 +23,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.5.10",
     "@types/bun": "1.2.23",
+    "@types/node": "22.15.3",
     "typescript": "5.9.3"
   }
 }
