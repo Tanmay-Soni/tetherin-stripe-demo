@@ -17,8 +17,8 @@ export interface InvoicePreviewService {
   previewUpcomingInvoice(customerId: string, subscriptionId: string): Promise<InvoicePreview>;
 }
 
-export interface UpcomingInvoiceClient {
+export interface InvoicePreviewClient {
   invoices: {
-    retrieveUpcoming(params: Stripe.InvoiceRetrieveUpcomingParams): Promise<Stripe.UpcomingInvoice>;
+    createPreview(params: Stripe.InvoiceCreatePreviewParams): Promise<Stripe.Invoice>;
   };
 }

@@ -1,6 +1,6 @@
 import Stripe from "stripe";
 
-export const STRIPE_API_VERSION = "2025-02-24.acacia" as const;
+export const STRIPE_API_VERSION = "2025-03-31.basil" as const;
 
 let client: Stripe | undefined;
 
