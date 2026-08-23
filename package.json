@@ -1,0 +1,28 @@
+{
+  "name": "ledgerloop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A realistic Stripe consumer used for the TetherIn historical migration demo",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "bun@1.2.23",
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "test": "bun test",
+    "check": "bun run format:check && bun run lint && bun run typecheck && bun test"
+  },
+  "dependencies": {
+    "hono": "4.13.3",
+    "stripe": "17.7.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.10",
+    "@types/bun": "1.2.23",
+    "typescript": "5.9.3"
+  }
+}
