@@ -5,7 +5,7 @@ import {
   StripeInvoicePreviewService,
 } from "../src/billing/invoicePreview.ts";
 import type { InvoicePreviewService } from "../src/billing/types.ts";
-import { createUpcomingInvoiceFake, normalizedInvoicePreview } from "./fixtures/invoice.ts";
+import { createInvoicePreviewFake, normalizedInvoicePreview } from "./fixtures/invoice.ts";
 
 describe("GET /api/billing/preview", () => {
   test("returns a normalized invoice preview", async () => {
@@ -41,7 +41,7 @@ describe("GET /api/billing/preview", () => {
       "subscriptionId",
     ],
   ])("rejects %s", async (_name, path, field) => {
-    const fake = createUpcomingInvoiceFake();
+    const fake = createInvoicePreviewFake();
     const app = createApp({
       invoicePreviewService: new StripeInvoicePreviewService(fake.client),
     });
