@@ -4,12 +4,12 @@ import {
   BillingProviderError,
   StripeInvoicePreviewService,
 } from "../src/billing/invoicePreview.ts";
-import type { UpcomingInvoiceClient } from "../src/billing/types.ts";
-import { createUpcomingInvoiceFake, normalizedInvoicePreview } from "./fixtures/invoice.ts";
+import type { InvoicePreviewClient } from "../src/billing/types.ts";
+import { createInvoicePreviewFake, normalizedInvoicePreview } from "./fixtures/invoice.ts";
 
 describe("StripeInvoicePreviewService", () => {
-  test("calls retrieveUpcoming with the exact customer and subscription", async () => {
-    const fake = createUpcomingInvoiceFake();
+  test("calls createPreview with the exact customer and subscription", async () => {
+    const fake = createInvoicePreviewFake();
     const service = new StripeInvoicePreviewService(fake.client);
 
     await service.previewUpcomingInvoice("cus_demo", "sub_demo");
@@ -23,7 +23,7 @@ describe("StripeInvoicePreviewService", () => {
   });
 
   test("converts the provider invoice into the domain DTO", async () => {
-    const fake = createUpcomingInvoiceFake();
+    const fake = createInvoicePreviewFake();
     const service = new StripeInvoicePreviewService(fake.client);
 
     const preview = await service.previewUpcomingInvoice("cus_demo", "sub_demo");
@@ -33,9 +33,9 @@ describe("StripeInvoicePreviewService", () => {
 
   test("redacts provider errors", async () => {
     const sensitiveDetail = "credential-value-that-must-not-leak";
-    const client: UpcomingInvoiceClient = {
+    const client: InvoicePreviewClient = {
       invoices: {
-        async retrieveUpcoming() {
+        async createPreview() {
           throw new Error(`provider rejected ${sensitiveDetail}`);
         },
       },
@@ -56,7 +56,7 @@ describe("StripeInvoicePreviewService", () => {
   });
 
   test("validates identifiers before calling the provider", async () => {
-    const fake = createUpcomingInvoiceFake();
+    const fake = createInvoicePreviewFake();
     const service = new StripeInvoicePreviewService(fake.client);
 
     await expect(service.previewUpcomingInvoice("invalid", "sub_demo")).rejects.toBeInstanceOf(
