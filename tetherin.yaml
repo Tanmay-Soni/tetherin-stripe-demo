@@ -4,8 +4,8 @@ provider:
   name: Stripe
   sdk:
     package: stripe
-    version: 17.7.0
-  current_api_version: 2025-02-24.acacia
+    version: 18.0.0
+  current_api_version: 2025-03-31.basil
 
 migration:
   validation_commands:
