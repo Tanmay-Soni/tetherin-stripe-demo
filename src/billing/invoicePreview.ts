@@ -1,4 +1,4 @@
-import type { InvoicePreview, InvoicePreviewService, UpcomingInvoiceClient } from "./types.ts";
+import type { InvoicePreview, InvoicePreviewClient, InvoicePreviewService } from "./types.ts";
 
 const CUSTOMER_ID_PATTERN = /^cus_[A-Za-z0-9_]{3,64}$/;
 const SUBSCRIPTION_ID_PATTERN = /^sub_[A-Za-z0-9_]{3,64}$/;
@@ -41,7 +41,7 @@ function validateIdentifier(
 }
 
 export class StripeInvoicePreviewService implements InvoicePreviewService {
-  constructor(private readonly stripe: UpcomingInvoiceClient) {}
+  constructor(private readonly stripe: InvoicePreviewClient) {}
 
   async previewUpcomingInvoice(
     customerId: string,
@@ -56,7 +56,7 @@ export class StripeInvoicePreviewService implements InvoicePreviewService {
     );
 
     try {
-      const invoice = await this.stripe.invoices.retrieveUpcoming({
+      const invoice = await this.stripe.invoices.createPreview({
         customer: customerId,
         subscription: subscriptionId,
       });
